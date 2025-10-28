@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>"us"</title>
+
+  <!-- Google Font: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center; 
+      align-items: center;
+      padding-top: 20px;
+      background: linear-gradient(135deg, #0d1b2a, #1b263b, #3b1c4a);
+      font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: #ffffff;
+      overflow-x: hidden;
+      overflow-y: hidden;
+      animation: bgShift 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgShift {
+      0% { background: linear-gradient(135deg, #0d1b2a, #1b263b, #3b1c4a); }
+      50% { background: linear-gradient(135deg, #0a1320, #1e1c38, #3f194f); }
+      100% { background: linear-gradient(135deg, #0d1b2a, #1b263b, #3b1c4a); }
+    }
+
+    h1, h2, h3 { transition: opacity 0.8s ease; }
+    h1 { margin-bottom: 4px; font-weight: 600; letter-spacing: 1px; font-size: 48px; }
+    h3 { margin: 0 0 8px 0; font-weight: 400; font-size: 18px; letter-spacing: 0.5px; color: rgba(255,255,255,0.85); }
+    h2 { margin-bottom: 20px; font-weight: 500; letter-spacing: 0.5px; font-size: 22px; }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.8s ease;
+      margin-bottom: 4px;
+    }
+
+    button {
+      background-color: rgba(255, 255, 255, 0);
+      border: 2px solid rgba(255,255,255,0.7);
+      color: rgba(255,255,255,0.85);
+      padding: 14px 28px;
+      margin: 10px 0;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: border-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+      text-transform: lowercase;
+    }
+
+    button:hover {
+      border-color: rgba(255,255,255,1);
+      color: rgba(255,255,255,1);
+      transform: scale(1.05);
+    }
+
+    #looping {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      text-align: center;
+    }
+
+    #looping.active {
+      opacity: 1;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.6; transform: scale(1); color: #ffffff; }
+      50% { opacity: 1; transform: scale(1.05); color: #a0d8ef; }
+      100% { opacity: 0.6; transform: scale(1); color: #ffffff; }
+    }
+
+    #music-credit {
+      position: fixed;
+      bottom: 45px;
+      left: 10%;
+      font-size: 16px;
+      color: rgba(255,255,255,0.9);
+      display: flex;
+      align-items: center;
+    }
+
+    #music-credit span {
+      display: inline-block;
+      margin-left: 8px; /* spacing between 🎹 and text */
+      font-size: 13px;
+      color: rgba(255,255,255,0.8);
+      max-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: max-width 0.5s ease, opacity 0.5s ease;
+      opacity: 0;
+    }
+
+    #music-credit:hover span {
+      max-width: 500px;
+      opacity: 1;
+    }
+
+    /* Right-side download emoji slide-out to left */
+    a#download-credit {
+      position: fixed;
+      bottom: 45px;
+      right: 10%;
+      font-size: 16px;
+      color: rgba(255,255,255,0.9);
+      display: flex;
+      flex-direction: row-reverse; /* text expands left */
+      align-items: center;
+      justify-content: flex-end;
+      text-decoration: none;
+    }
+
+    a#download-credit span {
+      display: inline-block;
+      margin-right: 8px; /* spacing between ⬇️ and text */
+      font-size: 13px;
+      color: rgba(255,255,255,0.8);
+      max-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: max-width 0.5s ease, opacity 0.5s ease;
+      opacity: 0;
+    }
+
+    a#download-credit:hover span {
+      max-width: 500px;
+      opacity: 1;
+    }
+
+    #progress-container {
+      position: fixed;
+      bottom: 30px;
+      left: 10%;
+      width: 80%;
+      height: 5px;
+      background-color: rgba(255,255,255,0.2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    #progress-bar {
+      width: 0%;
+      height: 100%;
+      background-color: rgba(255,255,255,0.85);
+      border-radius: 3px;
+      transition: width 0.1s linear, box-shadow 0.3s ease;
+      box-shadow: 0 0 5px rgba(255,255,255,0.5);
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 3px rgba(255,255,255,0.3); }
+      50% { box-shadow: 0 0 8px rgba(255,255,255,0.6); }
+      100% { box-shadow: 0 0 3px rgba(255,255,255,0.3); }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="title">"us"</h1>
+  <h3 id="author">by joan diamond</h3>
+  <h2 id="subtitle">gallery music player</h2>
+
+  <audio id="music" src="composition.mp3" loop></audio>
+
+  <div class="button-container" id="buttonContainer">
+    <button id="playPauseBtn">play</button>
+    <button id="startOverBtn">start over</button>
+  </div>
+
+  <!-- Looping text below buttons -->
+  <div id="looping">looping track forever…</div>
+
+  <!-- Left-side music emoji slide-out -->
+  <div id="music-credit">🎹<span>original music by caleb martin-rosenthal</span></div>
+
+  <!-- Right-side download emoji slide-out -->
+  <a id="download-credit" href="composition.wav" download="us_installationscore_calebmr2025.wav">
+    ⬇️<span>click to download track</span>
+  </a>
+  <div id="progress-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <script>
+    const music = document.getElementById('music');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const startOverBtn = document.getElementById('startOverBtn');
+    const loopingText = document.getElementById('looping');
+    const progressBar = document.getElementById('progress-bar');
+    const buttonContainer = document.getElementById('buttonContainer');
+    const title = document.getElementById('title');
+    const subtitle = document.getElementById('subtitle');
+    const author = document.getElementById('author');
+
+    let fadeTimeout;
+
+    function updateProgress() {
+      const percent = (music.currentTime / music.duration) * 100 || 0;
+      progressBar.style.width = percent + '%';
+    }
+
+    function resetFade() {
+      buttonContainer.style.opacity = 1;
+      title.style.opacity = 1;
+      subtitle.style.opacity = 1;
+      author.style.opacity = 1;
+      clearTimeout(fadeTimeout);
+      fadeTimeout = setTimeout(() => {
+        buttonContainer.style.opacity = 0.2;
+        title.style.opacity = 0.2;
+        subtitle.style.opacity = 0.2;
+        author.style.opacity = 0.2;
+      }, 3000);
+    }
+
+    document.addEventListener('mousemove', resetFade);
+    document.addEventListener('keydown', resetFade);
+    resetFade();
+
+    // Toggle play/pause/resume
+    playPauseBtn.addEventListener('click', () => {
+      if (music.paused && music.currentTime === 0) {
+        music.play();
+        playPauseBtn.textContent = "pause";
+      } else if (!music.paused) {
+        music.pause();
+        playPauseBtn.textContent = "resume";
+      } else if (music.paused && music.currentTime > 0) {
+        music.play();
+        playPauseBtn.textContent = "pause";
+      }
+      resetFade();
+    });
+
+    startOverBtn.addEventListener('click', () => {
+      music.currentTime = 0;
+      music.play();
+      playPauseBtn.textContent = "pause";
+      resetFade();
+    });
+
+    music.addEventListener('play', () => loopingText.classList.add('active'));
+    music.addEventListener('pause', () => loopingText.classList.remove('active'));
+
+    setInterval(() => {
+      if (!music.paused) updateProgress();
+    }, 100);
+  </script>
+</body>
+</html>
